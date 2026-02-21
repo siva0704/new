@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #020408;
+  --bg-deep: #040c14;
+  --bg-surface: #071220;
+
+  --cyber-blue: #00d4ff;
+  --cyber-blue-dim: #0099cc;
+  --cyber-blue-glow: #00d4ff44;
+  --cyber-accent: #00ffcc;
+
+  --white-line: #ffffff22;
+  --white-soft: #ffffffcc;
+  --white-dim: #ffffff66;
+  --white-ghost: #ffffff11;
+
+  --danger: #ff3355;
+  --warn: #ffaa00;
+  --success: #00ff88;
+
+  --glass-bg: rgba(7, 18, 32, 0.65);
+  --glass-border: rgba(0, 212, 255, 0.18);
+  --glass-shadow: 0 8px 32px rgba(0, 212, 255, 0.08);
+  --glass-blur: blur(20px);
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--white-soft);
+  font-family: 'Rajdhani', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--cyber-blue-dim), var(--cyber-blue));
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--cyber-blue-glow);
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow), inset 0 1px 0 rgba(0, 212, 255, 0.1);
+  }
+
+  .glass-panel {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+
+  /* FUI / Holographic Utilities */
+  .holo-panel {
+    background: rgba(0, 212, 255, 0.02);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.1), inset 0 0 20px rgba(0, 212, 255, 0.05);
+    backdrop-filter: blur(4px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .holo-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.8), transparent);
+    animation: scan-horizontal 3s linear infinite;
+    opacity: 0.5;
+  }
+
+  .holo-text {
+    color: var(--cyber-blue);
+    text-shadow: 0 0 2px rgba(0, 212, 255, 0.5);
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 0.1em;
+  }
+
+  /* Corner Brackets for FUI feeling */
+  .fui-corners {
+    position: relative;
+    border: 1px solid rgba(0, 212, 255, 0.1);
+    background: transparent;
+    /* "Empty space" - no background by default */
+    clip-path: polygon(0 10px, 10px 0,
+        calc(100% - 10px) 0, 100% 10px,
+        100% calc(100% - 10px), calc(100% - 10px) 100%,
+        10px 100%, 0 calc(100% - 10px));
+  }
+
+  .fui-corners:hover {
+    background: rgba(0, 212, 255, 0.1);
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+  }
+
+  @keyframes scan-horizontal {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .text-shadow-neon {
+    text-shadow: 0 0 5px rgba(0, 212, 255, 0.7);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-150%) skewX(-15deg);
+  }
+
+  100% {
+    transform: translateX(150%) skewX(-15deg);
+  }
+}
+
+@layer utilities {
+  .fui-tilt {
+    transform: perspective(1000px) rotateY(15deg) scale(0.95);
+    transform-origin: left center;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    opacity: 0.8;
+  }
+
+  .fui-tilt:hover {
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+    opacity: 1;
+    z-index: 10;
+  }
+}
+
+/* --- THEME MODES --- */
+
+/* URGENT MODE (Red) */
+body[data-nexus-mode="urgent"] {
+  --cyber-blue: #ff3355;
+  --cyber-blue-dim: #d9002a;
+  --cyber-blue-glow: rgba(255, 51, 85, 0.8);
+  /* Higher intensity */
+  --cyber-accent: #ffaa00;
+  --bg-deep: #1a0508;
+  --glass-border: rgba(255, 51, 85, 0.6);
+  --glass-shadow: 0 8px 32px rgba(255, 51, 85, 0.3);
+}
+
+/* REVIEW MODE (Green) */
+body[data-nexus-mode="review"] {
+  --cyber-blue: #00ff9d;
+  --cyber-blue-dim: #00e68a;
+  --cyber-blue-glow: rgba(0, 255, 157, 0.8);
+  /* Higher intensity */
+  --cyber-accent: #ccff00;
+  --bg-deep: #021a0f;
+  --glass-border: rgba(0, 255, 157, 0.6);
+  --glass-shadow: 0 8px 32px rgba(0, 255, 157, 0.3);
+}
+
+/* ARCHIVE MODE (Purple) */
+body[data-nexus-mode="archive"] {
+  --cyber-blue: #d566ff;
+  --cyber-blue-dim: #bf00ff;
+  --cyber-blue-glow: rgba(213, 102, 255, 0.8);
+  /* Higher intensity */
+  --cyber-accent: #00d4ff;
+  --bg-deep: #12031a;
+  --glass-border: rgba(213, 102, 255, 0.6);
+  --glass-shadow: 0 8px 32px rgba(213, 102, 255, 0.3);
+}
